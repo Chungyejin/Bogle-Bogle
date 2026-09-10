@@ -4,6 +4,7 @@ import com.bogle.ingredientvillage.entity.Ingredient;
 import com.bogle.ingredientvillage.entity.Recipe;
 import com.bogle.ingredientvillage.service.KitchenService;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
 
 import java.util.List;
 
@@ -21,15 +22,14 @@ public class KitchenController {
     // 요청 방식: POST http://localhost:8080/api/kitchen/ingredients
     // 전달 데이터: JSON {"name": "계란", "quantity": 10}
     @PostMapping("/ingredients")
-    public Ingredient addIngredient(@RequestBody Ingredient ingredient) {
-        return kitchenService.addIngredientToFridge(ingredient.getName(), ingredient.getQuantity());
+    public Ingredient addIngredient(@RequestBody Ingredient ingredient, Authentication authentication) {
+        String username = authentication.getName();
+        return kitchenService.addIngredientToFridge(username, ingredient.getName(), ingredient.getQuantity());
     }
 
-    // [기능 2-2] 부엌 파트 진입 시 냉장고 속 재료 전체 조회
-    // 요청 방식: GET http://localhost:8080/api/kitchen/ingredients
     @GetMapping("/ingredients")
-    public List<Ingredient> getFridgeIngredients() {
-        return kitchenService.getAllFridgeIngredients();
+    public List<Ingredient> getFridgeIngredients(Authentication authentication) {
+        return kitchenService.getAllFridgeIngredients(authentication.getName());
     }
 
     // [기능 2-2] 선택한 재료로 요리 가능한 레시피 조회

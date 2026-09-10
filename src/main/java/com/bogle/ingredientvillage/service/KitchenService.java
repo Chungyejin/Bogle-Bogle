@@ -3,8 +3,10 @@ package com.bogle.ingredientvillage.service;
 import com.bogle.ingredientvillage.entity.Ingredient;
 import com.bogle.ingredientvillage.entity.Recipe;
 import com.bogle.ingredientvillage.entity.RecipeIngredient;
+import com.bogle.ingredientvillage.entity.User;
 import com.bogle.ingredientvillage.repository.IngredientRepository;
 import com.bogle.ingredientvillage.repository.RecipeRepository;
+import com.bogle.ingredientvillage.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,10 +19,12 @@ public class KitchenService {
 
     private final IngredientRepository ingredientRepository;
     private final RecipeRepository recipeRepository;
+    private final UserRepository userRepository;
 
-    public KitchenService(IngredientRepository ingredientRepository, RecipeRepository recipeRepository) {
+    public KitchenService(IngredientRepository ingredientRepository, RecipeRepository recipeRepository, UserRepository userRepository) {
         this.ingredientRepository = ingredientRepository;
         this.recipeRepository = recipeRepository;
+        this.userRepository = userRepository;
     }
 
     // [기능 2-1] 사용자가 냉장고에 재료 추가
@@ -129,5 +133,29 @@ public class KitchenService {
     @Transactional
     public Recipe createSampleRecipe(Recipe recipe) {
         return recipeRepository.save(recipe);
+    }
+
+
+    @Transactional
+    public Ingredient addIngredientToFridge(String username, String name, int quantity) {
+        User owner = userRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalStateException("사용자를 찾을 수 없습니다."));
+
+        Optional<Ingredient> existing = ingredientRepository.findByNameAndOwner(name, owner);
+        if (existing.isPresent()) {
+            Ingredient ingredient = existing.get();
+            ingredient.setQuantity(ingredient.getQuantity() + quantity);
+            return ingredientRepository.save(ingredient);
+        } else {
+            Ingredient ingredient = new Ingredient(name, quantity);
+            ingredient.setOwner(owner);
+            return ingredientRepository.save(ingredient);
+        }
+    }
+
+    public List<Ingredient> getAllFridgeIngredients(String username) {
+        User owner = userRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalStateException("사용자를 찾을 수 없습니다."));
+        return ingredientRepository.findAllByOwner(owner);
     }
 }
