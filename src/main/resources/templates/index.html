@@ -6,40 +6,27 @@
     <title>로그인 화면</title>
     <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-<h2>🍲 보글보글 재료마을 로그인</h2>
+<body class="auth-page">
+<main class="auth-card">
+    <h2>🍲 보글보글 재료마을 로그인</h2>
 
-<div th:if="${param.error}" style="color:red; margin-bottom:10px;">
-    아이디 또는 비밀번호가 올바르지 않습니다.
-</div>
-<div th:if="${param.logout}" style="color:green; margin-bottom:10px;">
-    로그아웃 되었습니다.
-</div>
-<div th:if="${param.joined}" style="color:green; margin-bottom:10px;">
-    회원가입이 완료되었습니다! 로그인해주세요.
-</div>
-
-<form method="post" action="/login">
-
-    <div>
-        <input type="text"
-               name="username"
-               placeholder="아이디">
+    <div th:if="${param.error}" class="msg msg-error" role="alert">
+        아이디 또는 비밀번호가 올바르지 않습니다.
+    </div>
+    <div th:if="${param.logout}" class="msg msg-ok">
+        로그아웃 되었습니다.
+    </div>
+    <div th:if="${param.joined}" class="msg msg-ok">
+        회원가입이 완료되었습니다! 로그인해주세요.
     </div>
 
-    <div>
-        <input type="password"
-               name="password"
-               placeholder="비밀번호">
-    </div>
+    <form method="post" action="/login">
+        <input type="text" name="username" placeholder="아이디" aria-label="아이디" autocomplete="username" required>
+        <input type="password" name="password" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password" required>
+        <button type="submit" class="btn-primary btn-block">로그인</button>
+    </form>
 
-    <button type="submit">로그인</button>
-
-</form>
-
-<p style="margin-top: 16px;">
-    아직 계정이 없으신가요? <a href="/join">회원가입</a>
-</p>
-
+    <p class="auth-link">아직 계정이 없으신가요? <a href="/join">회원가입</a></p>
+</main>
 </body>
 </html>
