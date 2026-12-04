@@ -42,8 +42,8 @@ public class KitchenController {
     // [기능 2-3] 레시피 활용 시 필요 수량 차감
     // 요청 방식: POST http://localhost:8080/api/kitchen/recipes/1/use
     @PostMapping("/recipes/{recipeId}/use")
-    public String useRecipe(@PathVariable Long recipeId) {
-        return kitchenService.useRecipe(recipeId);
+    public String useRecipe(@PathVariable Long recipeId, Authentication authentication) {
+        return kitchenService.useRecipe(authentication.getName(), recipeId);
     }
 
     // [테스트용] 샘플 레시피 직접 등록 API

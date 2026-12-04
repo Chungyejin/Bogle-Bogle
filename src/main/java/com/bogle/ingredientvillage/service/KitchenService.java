@@ -27,28 +27,6 @@ public class KitchenService {
         this.userRepository = userRepository;
     }
 
-    // [기능 2-1] 사용자가 냉장고에 재료 추가
-    @Transactional
-    public Ingredient addIngredientToFridge(String name, int quantity) {
-        Optional<Ingredient> existingIngredient = ingredientRepository.findByName(name);
-
-        if (existingIngredient.isPresent()) {
-            // 이미 존재하는 재료면 수량 추가
-            Ingredient ingredient = existingIngredient.get();
-            ingredient.setQuantity(ingredient.getQuantity() + quantity);
-            return ingredientRepository.save(ingredient);
-        } else {
-            // 새 재료면 저장
-            Ingredient ingredient = new Ingredient(name, quantity);
-            return ingredientRepository.save(ingredient);
-        }
-    }
-
-    // [기능 2-2] 냉장고 속 재료 전체 조회
-    public List<Ingredient> getAllFridgeIngredients() {
-        return ingredientRepository.findAll();
-    }
-
     // [기능 2-2] 선택한 재료로 요리 가능한 레시피 조회 (OR 조건: 선택한 재료 중 하나라도 포함시 추천)
     public List<Recipe> findRecipesBySelectedIngredients(List<String> selectedIngredients) {
         List<Recipe> allRecipes = recipeRepository.findAll();
@@ -78,7 +56,10 @@ public class KitchenService {
 
     // [기능 2-3] 레시피 활용 시 필요 수량 차감 (부족한 재료 수량 사전 검증 포함)
     @Transactional
-    public String useRecipe(Long recipeId) {
+    public String useRecipe(String username, Long recipeId) {
+        User owner = userRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalStateException("사용자를 찾을 수 없습니다."));
+
         Optional<Recipe> recipeOptional = recipeRepository.findById(recipeId);
 
         if (recipeOptional.isEmpty()) {
@@ -91,7 +72,7 @@ public class KitchenService {
         List<String> missingIngredients = new ArrayList<>();
 
         for (RecipeIngredient ri : recipe.getRecipeIngredients()) {
-            Optional<Ingredient> fridgeIngOptional = ingredientRepository.findByName(ri.getName());
+            Optional<Ingredient> fridgeIngOptional = ingredientRepository.findByNameAndOwner(ri.getName(), owner);
 
             if (fridgeIngOptional.isEmpty()) {
                 // 냉장고에 재료가 아예 없는 경우
@@ -112,7 +93,7 @@ public class KitchenService {
         } else {
             // 3. 재료가 모두 충분할 때만 실제 차감 진행
             for (RecipeIngredient ri : recipe.getRecipeIngredients()) {
-                Ingredient fridgeIng = ingredientRepository.findByName(ri.getName()).get();
+                Ingredient fridgeIng = ingredientRepository.findByNameAndOwner(ri.getName(), owner).get();
                 int remainQty = fridgeIng.getQuantity() - ri.getRequiredQuantity();
 
                 if (remainQty <= 0) {

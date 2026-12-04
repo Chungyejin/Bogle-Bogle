@@ -13,13 +13,13 @@
 *   **Framework:** Spring Boot 
 *   **Language:** Java 17
       
-①  Controller (요청 창구): GET /api/recipes/match 엔드포인트를 통해 클라이언트의 식재료 ID 파라미터를 수신합니다.
+①  Controller (요청 창구): `/api/kitchen/**` 엔드포인트로 재료 추가·조회, 레시피 추천(POST /recipes/recommend), 레시피 사용(POST /recipes/{id}/use), 레시피 등록을 처리합니다. 로그인한 사용자 기준으로 동작합니다.
 
-②  Service (비즈니스 로직): 전달받은 파라미터를 바탕으로 레시피 매칭 및 매칭률 계산 로직을 처리합니다.
+②  Service (비즈니스 로직): 사용자별 냉장고 재료 관리, 선택 재료 기반 레시피 매칭(OR 조건), 재료 부족 검증 후 수량 차감을 처리합니다.
 
-③  Repository & Domain: JPA/JPQL을 통해 DB에서 필요한 레시피 및 재료 엔티티 데이터를 조회합니다. 
+③  Repository & Domain: Spring Data JPA로 User / Ingredient / Recipe / RecipeIngredient 엔티티를 조회·저장합니다.
 
-④ DTO (Data Transfer Object): 엔티티를 직접 반환하지 않고, 화면에 필요한 데이터만 추려 RecipeResponse DTO로 변환하여 클라이언트에 응답합니다.회
+④  Security: Spring Security 폼 로그인, BCrypt 비밀번호 암호화, 회원가입(/join)을 제공합니다.
 
 ### Database & ORM
 *   **Database:** MySQL 
@@ -28,8 +28,9 @@
 
 
 ## 앱 실행하는 법
-1. java를 실행한다
-2. http://localhost:8080/
+1. 환경변수 설정: `DB_PASSWORD` (필수), `DB_URL`·`DB_USERNAME` (선택, 기본값은 로컬 MySQL `bogle_db` / `bogleuser`)
+2. 앱 실행 후 http://localhost:8080/ 접속
+3. 배포 시 `SPRING_PROFILES_ACTIVE=aws` 와 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` 를 모두 환경변수로 지정
  
 ##  전체 시스템 상호작용 흐름 (System Architecture & Flow)
 
