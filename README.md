@@ -17,21 +17,42 @@ Java 17 · Spring Boot · Spring Security · Spring Data JPA · MySQL · Thymele
 Controller(`/api/kitchen/**`) → Service(매칭·차감 로직) → Repository(JPA)  
 엔티티: User / Ingredient / Recipe / RecipeIngredient (레시피-재료 N:M)
       
-<img width="1211" height="515" alt="image" src="https://github.com/user-attachments/assets/4252784d-6ba7-4445-afbb-6e4cf4e1e1af" />
 ```mermaid
 flowchart TD
-    A["📱 1. Frontend<br>(kitchen.html / refrigerator.html)"] -->|"GET /api/kitchen/ingredients<br>POST /api/kitchen/recipes/recommend"| B["🌐 2. Controller<br>(KitchenController)"]
-    B -->|"요청 데이터 전달"| C["🧠 3. Service<br>(KitchenService)"]
-    C -->|"CRUD & Finder 호출"| D["🗄️ 4. Repository<br>(Ingredient/RecipeRepository)"]
-    D -->|"JPA / SQL 실행"| E["🏛️ 5. Entity<br>(Ingredient / Recipe / RecipeIngredient)"]
-    E -->|"조회 데이터 반환"| C
-    C -->|"최종 처리 결과 반환"| A
-
-    style A fill:#FFF3E0,stroke:#FF9800,stroke-width:2px
-    style B fill:#E3F2FD,stroke:#2196F3,stroke-width:2px
-    style C fill:#E8F5E9,stroke:#4CAF50,stroke-width:2px
-    style D fill:#FFF8E1,stroke:#FFC107,stroke-width:2px
-    style E fill:#F3E5F5,stroke:#9C27B0,stroke-width:2px
+  A["1. Frontend<br/>(kitchen.html / refrigerator.html)"] -->|"GET /api/kitchen/ingredients<br/>POST /api/kitchen/recipes/recommend"| B["2. Controller<br/>(KitchenController)"]
+  B -->|"요청 데이터 전달"| C["3. Service<br/>(KitchenService)"]
+  C -->|"CRUD & Finder 호출"| D["4. Repository<br/>(Spring Data JPA)"]
+  D -->|"SQL 실행"| E[("5. MySQL")]
+```
+```mermaid
+erDiagram
+  USER ||--o{ INGREDIENT : owns
+  USER ||--o{ RECIPE : registers
+  RECIPE ||--o{ RECIPE_INGREDIENT : contains
+  INGREDIENT ||--o{ RECIPE_INGREDIENT : used_in
+  USER {
+    int id PK
+    string username
+    string password
+  }
+  INGREDIENT {
+    int id PK
+    int user_id FK
+    string name
+    int quantity
+  }
+  RECIPE {
+    int id PK
+    int user_id FK
+    string name
+    string description
+  }
+  RECIPE_INGREDIENT {
+    int id PK
+    int recipe_id FK
+    int ingredient_id FK
+    int required_quantity
+  }
 ```
 
 ## 문제 해결 경험
