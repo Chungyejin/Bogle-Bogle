@@ -65,11 +65,6 @@ erDiagram
 | EC2 빌드 중 디스크 부족 | 루트 파티션 6.7GB에 캐시 누적 | gradle/apt 캐시 정리 |
 | 배포 후 구 테이블·FK 충돌 | 예전 users 테이블과 FK 잔존 | 현재 스키마 기준으로 정리 |
 
-### Database & ORM
-*   **Database:** MySQL 
-*   **ORM:** Spring Data JPA 
-    *   *역할: 레시피-재료 관계형 데이터 저장 및 관리, 다대다(N:M) 매핑 테이블 조인(JOIN) 연산 수행*
-
 
 ## 앱 실행하는 법
 1. 환경변수 설정: `DB_PASSWORD` (필수), `DB_URL`·`DB_USERNAME` (선택, 기본값은 로컬 MySQL `bogle_db` / `bogleuser`)
