@@ -14,8 +14,7 @@
 Java 17 · Spring Boot · Spring Security · Spring Data JPA · MySQL · Thymeleaf · AWS EC2
 
 ## 구조
-Controller(`/api/kitchen/**`) → Service(매칭·차감 로직) → Repository(JPA)  
-엔티티: User / Ingredient / Recipe / RecipeIngredient (레시피-재료 N:M)
+**Controller(`/api/kitchen/**`) → Service(매칭·차감 로직) → Repository(JPA)**
       
 ```mermaid
 flowchart TD
@@ -24,6 +23,9 @@ flowchart TD
   C -->|"CRUD & Finder 호출"| D["4. Repository<br/>(Spring Data JPA)"]
   D -->|"SQL 실행"| E[("5. MySQL")]
 ```
+
+**ERD: User / Ingredient / Recipe / RecipeIngredient (레시피-재료 N:M)**
+
 ```mermaid
 erDiagram
   USER ||--o{ INGREDIENT : owns
