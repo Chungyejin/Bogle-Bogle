@@ -4,22 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>보글보글 재료마을 - 내 냉장고</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="common.css">
 </head>
 <body>
 
 <div class="container">
-    <!-- GNB 상단 바 -->
     <nav class="top-nav">
-        <button class="btn-outline" onclick="location.href='home.html'">← 마을로 돌아가기</button>
+        <button class="btn btn-outline btn-sm" onclick="location.href='home.html'">← 마을로 돌아가기</button>
         <span class="nav-title">🧊 내 냉장고</span>
     </nav>
 
-    <!-- 냉장고 화면 -->
-    <main id="page-fridge" class="page-view">
-        <div class="grid">
+    <main id="page-fridge">
+        <div class="fridge-layout">
             <section>
-                <div class="card ac-card">
+                <div class="card">
                     <h2>🌱 신규 재료 추가</h2>
                     <form id="add-ingredient-form" class="form-group">
                         <input type="text" id="ing-name" placeholder="필요 재료명" class="rec-ing-name" required
@@ -28,18 +26,24 @@
                         <input type="number" id="ing-qty" placeholder="수량" min="1" value="1" required
                                oninvalid="this.setCustomValidity('수량은 1개 이상이어야 합니다.')"
                                oninput="this.setCustomValidity('')">
-                        <button type="submit" class="btn-primary">추가</button>
+                        <button type="submit" class="btn">추가</button>
                     </form>
                 </div>
             </section>
 
             <section>
-                <div class="card ac-card">
-                    <div class="card-header-box">
-                        <h2>🧊 보관 중인 재료</h2>
-                    </div>
+                <div class="card">
+                    <h2>🧊 보관 중인 재료</h2>
                     <ul id="fridge-list" class="ingredient-list">
-                        <!-- 자바스크립트로 동적 생성 -->
+                        <!-- 미리보기용 샘플: 실제 서버에서는 JS가 자동으로 지워요 -->
+                        <li class="ingredient-item">
+                            <div class="ingredient-info"><strong>양파</strong></div>
+                            <span class="badge">수량: 3개</span>
+                        </li>
+                        <li class="ingredient-item">
+                            <div class="ingredient-info"><strong>계란</strong></div>
+                            <span class="badge">수량: 10개</span>
+                        </li>
                     </ul>
                 </div>
             </section>

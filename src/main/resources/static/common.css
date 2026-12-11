@@ -1,0 +1,171 @@
+:root {
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --primary: #ff8a3d;
+  --primary-dark: #e56f20;
+  --accent: #5bb98c;
+  --danger: #e5484d;
+  --text: #2b2118;
+  --muted: #8a7b6c;
+  --border: #f0e4d4;
+  --radius: 14px;
+  --shadow: 0 4px 16px rgba(120, 80, 30, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Pretendard', -apple-system, 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+
+/* 네비게이션 */
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 24px; background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.navbar .logo { font-weight: 800; font-size: 1.2rem; color: var(--primary); text-decoration: none; }
+.navbar a { color: var(--text); text-decoration: none; margin-left: 16px; }
+.navbar a:hover { color: var(--primary); }
+
+/* 카드 */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+
+/* 버튼 */
+.btn {
+  display: inline-block; padding: 10px 18px; border: none; cursor: pointer;
+  border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+  background: var(--primary); color: #fff; text-decoration: none;
+  transition: background .15s, transform .1s;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn:active { transform: scale(0.98); }
+.btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary); color: #fff; }
+.btn-danger { background: var(--danger); }
+
+/* 폼 */
+input, select, textarea {
+  width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+  border-radius: 10px; font-size: 0.95rem; background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.15);
+}
+
+/* 유통기한 뱃지 */
+.badge { padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.badge-ok { background: #e3f6ec; color: #2f8f63; }
+.badge-soon { background: #fff1dc; color: #c26a10; }
+.badge-expired { background: #fde8e8; color: #c0343a; }
+
+@media (max-width: 600px) {
+  .navbar { padding: 12px 16px; }
+  .container { padding: 16px 12px; }
+}
+
+/* 로그인/회원가입 공통 */
+.auth-wrapper {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.auth-card { width: 100%; max-width: 380px; text-align: center; }
+.auth-card h2 { margin-bottom: 20px; font-size: 1.4rem; }
+.auth-card .field { margin-bottom: 12px; }
+.auth-card .btn { width: 100%; margin-top: 4px; padding: 12px; }
+.auth-card .sub { margin-top: 18px; color: var(--muted); font-size: 0.9rem; }
+.auth-card .sub a { color: var(--primary); font-weight: 600; text-decoration: none; }
+
+.alert { padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.9rem; text-align: left; }
+.alert-error { background: #fde8e8; color: #c0343a; }
+.alert-success { background: #e3f6ec; color: #2f8f63; }
+
+/* 페이지 상단 바 */
+.top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.top-nav .nav-title { font-size: 1.2rem; font-weight: 800; }
+.btn-sm { padding: 8px 14px; font-size: 0.9rem; }
+
+/* 냉장고 페이지 */
+.fridge-layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+.card h2 { font-size: 1.1rem; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 10px; }
+.form-group .btn { width: 100%; }
+
+.ingredient-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ingredient-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 14px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 12px;
+}
+.ingredient-item .badge { background: #fff1dc; color: #c26a10; }
+.empty-msg { text-align: center; color: var(--muted); padding: 24px 0; }
+
+@media (max-width: 700px) {
+  .fridge-layout { grid-template-columns: 1fr; }
+}
+/* 주방 페이지 */
+.kitchen-layout { display: grid; grid-template-columns: 1fr 360px; gap: 16px; align-items: start; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.card-header-box { margin-bottom: 8px; }
+.card-header-box h2 { margin-bottom: 0; }
+.guide-txt { color: var(--muted); font-size: 0.9rem; margin: 6px 0 14px; }
+
+input[type="checkbox"] { width: auto; margin-right: 10px; accent-color: var(--primary); }
+.ingredient-info { display: flex; align-items: center; }
+.ingredient-info label { cursor: pointer; }
+textarea { height: 80px; resize: none; font-family: inherit; }
+
+.btn-primary {
+  display: inline-block; padding: 10px 18px; border: none; cursor: pointer;
+  border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+  background: var(--primary); color: #fff;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary {
+  display: inline-block; padding: 8px 14px; border: none; cursor: pointer;
+  border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+  background: var(--accent); color: #fff;
+}
+.btn-secondary:hover { opacity: 0.9; }
+
+#add-recipe-form { display: flex; flex-direction: column; gap: 10px; }
+#recipe-ing-inputs { display: flex; flex-direction: column; gap: 10px; }
+
+.recipe-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.recipe-card { padding: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
+.recipe-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.recipe-card p { color: var(--muted); font-size: 0.92rem; }
+.recipe-ingredients { margin-top: 10px; font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+.recipe-actions { margin-top: 12px; text-align: right; }
+
+@media (max-width: 800px) {
+  .kitchen-layout { grid-template-columns: 1fr; }
+}
+
+/* 홈 페이지 */
+.ac-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 28px; }
+.ac-title-box h1 { font-size: 1.6rem; }
+.ac-title-box p { color: var(--muted); margin-top: 6px; }
+
+.home-menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.home-card { cursor: pointer; text-align: center; padding: 28px 20px; transition: transform .15s, box-shadow .15s; }
+.home-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(120, 80, 30, 0.14); }
+.home-card-icon {
+  width: 120px; height: 120px; margin: 0 auto 14px;
+  background: #fff1dc; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.home-card-icon svg { width: 84px; height: 84px; }
+.home-card h2 { margin-bottom: 6px; font-size: 1.2rem; }
+.home-card p { color: var(--muted); font-size: 0.92rem; }

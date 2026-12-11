@@ -4,33 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>보글보글 재료마을 - 홈</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="common.css">
 </head>
 <body>
 
 <div class="container">
-    <main id="page-home" class="page-view">
+    <main id="page-home">
         <header class="ac-header">
             <div class="ac-title-box">
-                <h1>🍲 보글보글 재료마을 🍲</h1>
+                <h1>🍲 보글보글 재료마을</h1>
                 <p>냉장고를 열고 재료를 넣어봐요! 주방에서 레시피를 찾아봐요</p>
             </div>
             <form method="post" action="/logout">
-                <button type="submit" class="btn-outline">로그아웃</button>
+                <button type="submit" class="btn btn-outline btn-sm">로그아웃</button>
             </form>
         </header>
 
         <div class="home-menu-grid">
+<<<<<<< Updated upstream
             <!-- 냉장고 카드 클릭 시 refrigerator.html 로 이동 -->
             <div class="ac-card home-card" role="link" tabindex="0" onclick="location.href='refrigerator.html'" onkeydown="if(event.key==='Enter')location.href='refrigerator.html'">
                 <div class="home-card-icon"><img src="img/냉장고.png" alt="냉장고 사진"></div>
+=======
+            <!-- 냉장고 카드 -->
+            <div class="card home-card" onclick="location.href='refrigerator.html'">
+                <div class="home-card-icon">
+                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="냉장고">
+                        <rect x="30" y="10" width="60" height="98" rx="10" fill="#fff" stroke="#ff8a3d" stroke-width="4"/>
+                        <line x1="30" y1="46" x2="90" y2="46" stroke="#ff8a3d" stroke-width="4"/>
+                        <rect x="38" y="22" width="4" height="16" rx="2" fill="#ff8a3d"/>
+                        <rect x="38" y="56" width="4" height="28" rx="2" fill="#ff8a3d"/>
+                        <circle cx="68" cy="26" r="6" fill="#5bb98c"/>
+                        <circle cx="79" cy="33" r="4.5" fill="#ffc15e"/>
+                        <rect x="56" y="62" width="22" height="16" rx="4" fill="#fff1dc"/>
+                        <rect x="36" y="108" width="10" height="5" rx="2" fill="#e56f20"/>
+                        <rect x="74" y="108" width="10" height="5" rx="2" fill="#e56f20"/>
+                    </svg>
+                </div>
+>>>>>>> Stashed changes
                 <h2>내 냉장고</h2>
                 <p>재료를 추가하고 싱싱하게 관리해요!</p>
             </div>
 
+<<<<<<< Updated upstream
             <!-- 주방 카드 클릭 시 kitchen.html 로 이동 -->
             <div class="ac-card home-card" role="link" tabindex="0" onclick="location.href='kitchen.html'" onkeydown="if(event.key==='Enter')location.href='kitchen.html'">
                 <div class="home-card-icon"><img src="img/주방.png" alt="주방 사진"></div>
+=======
+            <!-- 주방 카드 -->
+            <div class="card home-card" onclick="location.href='kitchen.html'">
+                <div class="home-card-icon">
+                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="주방">
+                        <path d="M48 38 C41 30 55 26 48 17" stroke="#c9b8a6" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <path d="M72 38 C65 30 79 26 72 17" stroke="#c9b8a6" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="60" cy="44" r="5" fill="#e56f20"/>
+                        <rect x="30" y="48" width="60" height="10" rx="5" fill="#e56f20"/>
+                        <rect x="26" y="58" width="68" height="38" rx="10" fill="#ff8a3d"/>
+                        <rect x="12" y="66" width="16" height="9" rx="4.5" fill="#e56f20"/>
+                        <rect x="92" y="66" width="16" height="9" rx="4.5" fill="#e56f20"/>
+                        <circle cx="46" cy="77" r="3.5" fill="#fff" opacity="0.7"/>
+                        <circle cx="62" cy="82" r="2.5" fill="#fff" opacity="0.7"/>
+                        <circle cx="76" cy="75" r="3" fill="#fff" opacity="0.7"/>
+                        <rect x="20" y="96" width="80" height="9" rx="4.5" fill="#8a7b6c"/>
+                        <path d="M42 108 q4 -8 8 0 z M56 108 q4 -8 8 0 z M70 108 q4 -8 8 0 z" fill="#ffc15e"/>
+                    </svg>
+                </div>
+>>>>>>> Stashed changes
                 <h2>주방</h2>
                 <p>재료로 만들 수 있는 레시피를 찾고 등록해요!</p>
             </div>

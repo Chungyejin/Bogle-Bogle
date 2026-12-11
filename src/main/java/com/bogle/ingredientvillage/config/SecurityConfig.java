@@ -31,7 +31,8 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/login", "/join",
                                 "/css/**", "/js/**", "/images/**", "/img/**",
-                                "/style.css"
+                                "/style.css", "/common.css"
+
                         ).permitAll()
                         .anyRequest().authenticated()
                 )

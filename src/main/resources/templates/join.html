@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>회원가입</title>
-    <link rel="stylesheet" href="/style.css">
+    <title>회원가입 | 보글보글 재료마을</title>
+    <link rel="stylesheet" href="../static/common.css" th:href="@{/common.css}">
 </head>
+<<<<<<< Updated upstream
 <body class="auth-page">
 <main class="auth-card">
     <h2>🍲 보글보글 재료마을 회원가입</h2>
@@ -22,5 +23,31 @@
 
     <p class="auth-link">이미 계정이 있으신가요? <a href="/login">로그인</a></p>
 </main>
+=======
+<body>
+<div class="auth-wrapper">
+    <div class="card auth-card">
+        <h2>🍲 보글보글 재료마을 회원가입</h2>
+
+        <div class="alert alert-error" hidden th:hidden="false" th:if="${param.error}">
+            이미 존재하는 아이디이거나 가입 중 오류가 발생했습니다.
+        </div>
+
+        <form method="post" action="/join">
+            <div class="field">
+                <input type="text" name="username" placeholder="아이디" required>
+            </div>
+            <div class="field">
+                <input type="password" name="password" placeholder="비밀번호" required>
+            </div>
+            <button type="submit" class="btn">회원가입</button>
+        </form>
+
+        <p class="sub">
+            이미 계정이 있으신가요? <a href="index.html" th:href="@{/login}">로그인</a>
+        </p>
+    </div>
+</div>
+>>>>>>> Stashed changes
 </body>
 </html>

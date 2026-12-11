@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>로그인 화면</title>
-    <link rel="stylesheet" href="/style.css">
+    <title>로그인 | 보글보글 재료마을</title>
+    <link rel="stylesheet" href="../static/common.css" th:href="@{/common.css}">
 </head>
+<<<<<<< Updated upstream
 <body class="auth-page">
 <main class="auth-card">
     <h2>🍲 보글보글 재료마을 로그인</h2>
@@ -28,5 +29,37 @@
 
     <p class="auth-link">아직 계정이 없으신가요? <a href="/join">회원가입</a></p>
 </main>
+=======
+<body>
+<div class="auth-wrapper">
+    <div class="card auth-card">
+        <h2>🍲 보글보글 재료마을</h2>
+
+        <div class="alert alert-error" hidden th:hidden="false" th:if="${param.error}">
+            아이디 또는 비밀번호가 올바르지 않습니다.
+        </div>
+        <div class="alert alert-success" hidden th:hidden="false" th:if="${param.logout}">
+            로그아웃 되었습니다.
+        </div>
+        <div class="alert alert-success" hidden th:hidden="false" th:if="${param.joined}">
+            회원가입이 완료되었습니다! 로그인해주세요.
+        </div>
+
+        <form method="post" action="/login">
+            <div class="field">
+                <input type="text" name="username" placeholder="아이디" required>
+            </div>
+            <div class="field">
+                <input type="password" name="password" placeholder="비밀번호" required>
+            </div>
+            <button type="submit" class="btn">로그인</button>
+        </form>
+
+        <p class="sub">
+            아직 계정이 없으신가요?<a href="join.html" th:href="@{/join}">회원가입</a>
+        </p>
+    </div>
+</div>
+>>>>>>> Stashed changes
 </body>
 </html>
