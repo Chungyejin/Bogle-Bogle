@@ -16,7 +16,6 @@
 
     <main id="page-kitchen">
         <div class="kitchen-layout">
-            <!-- 레시피 추천/검색 -->
             <section>
                 <div class="card">
                     <div class="flex-between card-header-box">
@@ -26,7 +25,6 @@
                     <p class="guide-txt">아래 냉장고 재료 중 요리에 사용할 재료를 선택해 주세요!</p>
 
                     <ul id="kitchen-fridge-list" class="ingredient-list">
-                        <!-- 미리보기용 샘플: 실제 서버에서는 JS가 자동으로 지워요 -->
                         <li class="ingredient-item">
                             <div class="ingredient-info">
                                 <input type="checkbox" id="chk-sample1">
@@ -49,7 +47,6 @@
                 </div>
             </section>
 
-            <!-- 레시피 등록 -->
             <section>
                 <div class="card">
                     <h2>📝 레시피 등록 (테스트용)</h2>
@@ -78,7 +75,6 @@
 
     document.addEventListener('DOMContentLoaded', fetchKitchenIngredients);
 
-    // 주방 내 냉장고 재료 체크박스 목록 조회
     async function fetchKitchenIngredients() {
         try {
             const res = await fetch(`${API_BASE}/ingredients`);
@@ -108,7 +104,6 @@
         }
     }
 
-    // 선택한 재료로 레시피 추천
     async function recommendRecipes() {
         const checkboxes = document.querySelectorAll('#kitchen-fridge-list input[type="checkbox"]:checked');
         const selectedIngredients = Array.from(checkboxes).map(cb => cb.value);
@@ -155,7 +150,6 @@
         }
     }
 
-    // 레시피 사용/요리하기
     async function useRecipe(recipeId) {
         try {
             const res = await fetch(`${API_BASE}/recipes/${recipeId}/use`, {
@@ -174,7 +168,6 @@
         }
     }
 
-    // 레시피 입력폼 항목 추가
     function addRecipeIngredientInput() {
         const container = document.getElementById('recipe-ing-inputs');
         const div = document.createElement('div');
@@ -183,10 +176,6 @@
             <input type="text" placeholder="필요 재료명" class="rec-ing-name" required
                 oninvalid="this.setCustomValidity('재료이름은 필수입니다.')"
                 oninput="this.setCustomValidity('')">
-<<<<<<< Updated upstream
-            <!-- 레시피 등록 폼 내부 입력칸 -->
-=======
->>>>>>> Stashed changes
             <input type="number" placeholder="필요 수량" class="rec-ing-qty" min="1" value="1" required
                    oninvalid="this.setCustomValidity('수량은 1개 이상이어야 합니다.')"
                    oninput="this.setCustomValidity('')">
@@ -194,7 +183,6 @@
         container.appendChild(div);
     }
 
-    // 레시피 등록
     document.getElementById('add-recipe-form').addEventListener('submit', async (e) => {
         e.preventDefault();
 
@@ -244,3 +232,4 @@
 </script>
 
 </body>
+</html>
