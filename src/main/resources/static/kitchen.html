@@ -4,31 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>보글보글 재료마을 - 주방</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="common.css">
 </head>
 <body>
 
 <div class="container">
-    <!-- GNB 상단 바 -->
     <nav class="top-nav">
-        <button class="btn-outline" onclick="location.href='home.html'">← 마을로 돌아가기</button>
+        <button class="btn btn-outline btn-sm" onclick="location.href='home.html'">← 마을로 돌아가기</button>
         <span class="nav-title">🍳 주방</span>
     </nav>
 
-    <!-- 주방 화면 -->
-    <main id="page-kitchen" class="page-view">
-        <div class="grid">
+    <main id="page-kitchen">
+        <div class="kitchen-layout">
             <!-- 레시피 추천/검색 -->
             <section>
-                <div class="card ac-card">
+                <div class="card">
                     <div class="flex-between card-header-box">
                         <h2>🍳 레시피 추천 및 검색</h2>
                         <button class="btn-secondary" onclick="recommendRecipes()">선택 재료로 추천받기</button>
                     </div>
                     <p class="guide-txt">아래 냉장고 재료 중 요리에 사용할 재료를 선택해 주세요!</p>
 
-                    <ul id="kitchen-fridge-list" class="ingredient-list" style="margin-bottom: 20px;">
-                        <!-- 주방용 재료 선택 체크박스 목록 -->
+                    <ul id="kitchen-fridge-list" class="ingredient-list">
+                        <!-- 미리보기용 샘플: 실제 서버에서는 JS가 자동으로 지워요 -->
+                        <li class="ingredient-item">
+                            <div class="ingredient-info">
+                                <input type="checkbox" id="chk-sample1">
+                                <label for="chk-sample1"><strong>양파</strong> (보유: 3개)</label>
+                            </div>
+                        </li>
+                        <li class="ingredient-item">
+                            <div class="ingredient-info">
+                                <input type="checkbox" id="chk-sample2">
+                                <label for="chk-sample2"><strong>계란</strong> (보유: 10개)</label>
+                            </div>
+                        </li>
                     </ul>
 
                     <div id="recipe-list" class="recipe-list">
@@ -41,24 +51,20 @@
 
             <!-- 레시피 등록 -->
             <section>
-                <div class="card ac-card">
+                <div class="card">
                     <h2>📝 레시피 등록 (테스트용)</h2>
                     <form id="add-recipe-form">
-                        <div style="margin-bottom: 12px;">
-                            <input type="text" id="rec-name" placeholder="레시피 이름 (예: 계란말이)" style="width: 100%;" required>
-                        </div>
-                        <div style="margin-bottom: 12px;">
-                            <textarea id="rec-desc" placeholder="레시피 설명" style="width: 100%; height: 70px; resize: none;" required></textarea>
-                        </div>
+                        <input type="text" id="rec-name" placeholder="레시피 이름 (예: 계란말이)" required>
+                        <textarea id="rec-desc" placeholder="레시피 설명" required></textarea>
                         <div id="recipe-ing-inputs">
                             <div class="form-group">
                                 <input type="text" placeholder="필요 재료명 (예: 계란)" class="rec-ing-name" required>
                                 <input type="number" placeholder="필요 수량" class="rec-ing-qty" min="1" value="1" required>
                             </div>
                         </div>
-                        <div class="flex-between" style="margin-top: 10px;">
-                            <button type="button" class="btn-outline" onclick="addRecipeIngredientInput()">+ 재료 칸 추가</button>
-                            <button type="submit" class="btn-primary">레시피 저장</button>
+                        <div class="flex-between">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addRecipeIngredientInput()">+ 재료 칸 추가</button>
+                            <button type="submit" class="btn btn-sm">레시피 저장</button>
                         </div>
                     </form>
                 </div>
@@ -176,8 +182,11 @@
         div.innerHTML = `
             <input type="text" placeholder="필요 재료명" class="rec-ing-name" required
                 oninvalid="this.setCustomValidity('재료이름은 필수입니다.')"
-                oninput="this.setCustomValidity('')">>
+                oninput="this.setCustomValidity('')">
+<<<<<<< Updated upstream
             <!-- 레시피 등록 폼 내부 입력칸 -->
+=======
+>>>>>>> Stashed changes
             <input type="number" placeholder="필요 수량" class="rec-ing-qty" min="1" value="1" required
                    oninvalid="this.setCustomValidity('수량은 1개 이상이어야 합니다.')"
                    oninput="this.setCustomValidity('')">
@@ -235,4 +244,3 @@
 </script>
 
 </body>
-</html>
