@@ -6,24 +6,6 @@
     <title>회원가입 | 보글보글 재료마을</title>
     <link rel="stylesheet" href="../static/common.css" th:href="@{/common.css}">
 </head>
-<<<<<<< Updated upstream
-<body class="auth-page">
-<main class="auth-card">
-    <h2>🍲 보글보글 재료마을 회원가입</h2>
-
-    <div th:if="${param.error}" class="msg msg-error" role="alert">
-        이미 존재하는 아이디이거나 가입 중 오류가 발생했습니다.
-    </div>
-
-    <form method="post" action="/join">
-        <input type="text" name="username" placeholder="아이디" aria-label="아이디" autocomplete="username" required>
-        <input type="password" name="password" placeholder="비밀번호" aria-label="비밀번호" autocomplete="new-password" required>
-        <button type="submit" class="btn-primary btn-block">회원가입</button>
-    </form>
-
-    <p class="auth-link">이미 계정이 있으신가요? <a href="/login">로그인</a></p>
-</main>
-=======
 <body>
 <div class="auth-wrapper">
     <div class="card auth-card">
@@ -35,10 +17,10 @@
 
         <form method="post" action="/join">
             <div class="field">
-                <input type="text" name="username" placeholder="아이디" required>
+                <input type="text" name="username" placeholder="아이디" autocomplete="username" required>
             </div>
             <div class="field">
-                <input type="password" name="password" placeholder="비밀번호" required>
+                <input type="password" name="password" placeholder="비밀번호" autocomplete="new-password" required>
             </div>
             <button type="submit" class="btn">회원가입</button>
         </form>
@@ -48,6 +30,5 @@
         </p>
     </div>
 </div>
->>>>>>> Stashed changes
 </body>
 </html>
