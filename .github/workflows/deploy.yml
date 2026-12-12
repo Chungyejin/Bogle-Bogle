@@ -2,12 +2,19 @@ name: Deploy
 
 on:
   push:
-    branches: [master]
+    branches: [master, debug]
   workflow_dispatch:
 
 jobs:
-  hello:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "hello"
-      - run: pwd && ls
+      - uses: actions/checkout@v4
+      - run: ls
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: chmod +x gradlew
+      - run: ./gradlew clean bootJar -x test
+      - run: ls -l build/libs
