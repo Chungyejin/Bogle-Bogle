@@ -1,7 +1,7 @@
 name: Deploy
 
 on:
-  push:
+  push: 
     branches: [master, debug]
   workflow_dispatch:
 
