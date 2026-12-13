@@ -18,3 +18,11 @@ jobs:
       - run: chmod +x gradlew
       - run: ./gradlew clean bootJar -x test
       - run: ls -l build/libs
+      - run: cp build/libs/*.jar app.jar
+      - uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: app.jar
+          target: /home/ubuntu/deploy
