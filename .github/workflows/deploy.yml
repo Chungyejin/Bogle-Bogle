@@ -10,15 +10,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: ls
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - run: chmod +x gradlew
       - run: ./gradlew clean bootJar -x test
-      - run: ls -l build/libs
       - run: cp build/libs/*.jar app.jar
+
+      - name: Get runner IP
+        run: echo "RUNNER_IP=$(curl -s https://checkip.amazonaws.com)" >> $GITHUB_ENV
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Open SSH for runner
+        run: |
+          aws ec2 authorize-security-group-ingress \
+            --group-id ${{ secrets.AWS_SECURITY_GROUP_ID }} \
+            --protocol tcp --port 22 \
+            --cidr ${RUNNER_IP}/32
+
       - uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -26,3 +41,11 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           source: app.jar
           target: /home/ubuntu/deploy
+
+      - name: Close SSH for runner
+        if: always()
+        run: |
+          aws ec2 revoke-security-group-ingress \
+            --group-id ${{ secrets.AWS_SECURITY_GROUP_ID }} \
+            --protocol tcp --port 22 \
+            --cidr ${RUNNER_IP}/32
