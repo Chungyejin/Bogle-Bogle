@@ -41,6 +41,13 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           source: app.jar
           target: /home/ubuntu/deploy
+      
+      - uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: bash ~/deploy.sh
 
       - name: Close SSH for runner
         if: always()
